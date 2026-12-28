@@ -1,0 +1,1189 @@
+{
+  "id": "abf1cc42-3498-4ef4-b843-80590dace938",
+  "revision": 0,
+  "last_node_id": 30,
+  "last_link_id": 30,
+  "nodes": [
+    {
+      "id": 11,
+      "type": "WardrobeStudio",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        640,
+        700
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WardrobeStudio"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#282034",
+      "bgcolor": "#181520"
+    },
+    {
+      "id": 21,
+      "type": "SaveImage",
+      "pos": [
+        680,
+        0
+      ],
+      "size": [
+        560,
+        700
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [],
+      "title": "Generated Output",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Wardrobe Studio"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "WardrobeModeSwitch",
+      "pos": [
+        1320,
+        0
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "random_wearing",
+          "type": "STRING",
+          "link": 10
+        },
+        {
+          "name": "studio_wearing",
+          "type": "STRING",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WardrobeModeSwitch"
+      },
+      "widgets_values": [
+        "Wardrobe Studio (App)"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 13,
+      "type": "CharacterSheetPrompt",
+      "pos": [
+        1320,
+        145
+      ],
+      "size": [
+        380,
+        405
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "widget": {
+            "name": "wearing"
+          },
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CharacterSheetPrompt"
+      },
+      "widgets_values": [
+        "",
+        "Character Sheet (16:9 Turnaround)",
+        "Clean Girl Glow",
+        "Default (Character Hair)",
+        "Calm Neutral",
+        "YOUR_TRIGGER_WORD, young woman, natural proportions, clear skin."
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 10,
+      "type": "WardrobeRandomOutfit",
+      "pos": [
+        1320,
+        585
+      ],
+      "size": [
+        380,
+        115
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WardrobeRandomOutfit"
+      },
+      "widgets_values": [
+        "Women",
+        "Full Outfit (by Category)",
+        "Any (All Styles)",
+        "Default (Outfit Colors)",
+        "Random (50%)",
+        "Always Include",
+        "Random (1 item)",
+        "",
+        42,
+        "randomize"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 20,
+      "type": "d13eb03c-db1e-4642-9afb-aded2d7e713e",
+      "pos": [
+        1740,
+        0
+      ],
+      "size": [
+        380,
+        320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 13
+        },
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "label": "krea2_unet",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "label": "character_lora",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "label": "lora_strength",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Krea-2 Turbo + LoRA Engine",
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "",
+        "krea2_turbo_fp8_scaled.safetensors",
+        "YOUR_CHARACTER_LORA.safetensors",
+        0.85,
+        "16:9 (Widescreen)",
+        2.0,
+        42,
+        6
+      ],
+      "color": "#223",
+      "bgcolor": "#2c3547"
+    },
+    {
+      "id": 22,
+      "type": "MarkdownNote",
+      "pos": [
+        1740,
+        360
+      ],
+      "size": [
+        380,
+        340
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Studio Grade \u2014 Krea-2 Turbo (6 Steps)",
+      "properties": {},
+      "widgets_values": [
+        "### Quick Start\n1. Select your **Krea-2 Turbo UNET**, **Character LoRA**, and **Aspect Ratio / Megapixels** on `Krea-2 Turbo + LoRA Engine`.\n2. Put your LoRA trigger word in `Character Prompt & Layout Builder` and pick **Character Sheet** or **Single Photo (White Background)**.\n3. Pick any outfit in **Wardrobe Studio** (or `Random Outfit`) and hit **Run** (6 steps, CFG 1.0, `euler` / `beta`)!\n\n*Click **Enter subgraph** anytime to swap CLIP (`qwen3vl_4b`), VAE, or bypass the LoRA.*\n\n---\n### Preview Cards\n344 WebP cards (Women + Men + Materials) are bundled out of the box. After adding custom `.txt` outfits, click **`\u2699 Thumbs`** \u2192 **`\u2728 Generate Missing`**."
+      ],
+      "color": "#3a2e22",
+      "bgcolor": "#29221a"
+    }
+  ],
+  "links": [
+    [
+      10,
+      10,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      11,
+      11,
+      0,
+      12,
+      1,
+      "STRING"
+    ],
+    [
+      12,
+      12,
+      0,
+      13,
+      0,
+      "STRING"
+    ],
+    [
+      13,
+      13,
+      0,
+      20,
+      0,
+      "STRING"
+    ],
+    [
+      15,
+      20,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Wardrobe Studio & Generated Output",
+      "bounding": [
+        -35,
+        -60,
+        1310,
+        795
+      ],
+      "color": "#442c44",
+      "font_size": 24
+    },
+    {
+      "id": 2,
+      "title": "Prompt & Generation Engine",
+      "bounding": [
+        1295,
+        -60,
+        860,
+        795
+      ],
+      "color": "#264038",
+      "font_size": 24
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "d13eb03c-db1e-4642-9afb-aded2d7e713e",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 15,
+          "lastLinkId": 25,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Krea-2 Turbo + LoRA Engine",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -360,
+            90,
+            160,
+            336
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1560,
+            140,
+            140,
+            80
+          ]
+        },
+        "inputs": [
+          {
+            "id": "c7c5dd7e-9afb-470f-bf9e-140039c7a0ea",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              12
+            ],
+            "localized_name": "prompt",
+            "label": "prompt",
+            "pos": [
+              -200,
+              120
+            ]
+          },
+          {
+            "id": "ab8c932d-a1d4-4ec2-a149-a10d59b3875b",
+            "name": "unet_name",
+            "type": "COMBO",
+            "linkIds": [
+              13
+            ],
+            "localized_name": "unet_name",
+            "label": "krea2_unet",
+            "pos": [
+              -200,
+              150
+            ]
+          },
+          {
+            "id": "64e8558d-3cb1-464a-83b6-a6eb5cdb5750",
+            "name": "lora_name",
+            "type": "COMBO",
+            "linkIds": [
+              14
+            ],
+            "localized_name": "lora_name",
+            "label": "character_lora",
+            "pos": [
+              -200,
+              180
+            ]
+          },
+          {
+            "id": "e552911b-6320-4bb4-af3d-ff096a836e22",
+            "name": "strength_model",
+            "type": "FLOAT",
+            "linkIds": [
+              15
+            ],
+            "localized_name": "strength_model",
+            "label": "lora_strength",
+            "pos": [
+              -200,
+              210
+            ]
+          },
+          {
+            "id": "50821432-f3fa-4a9e-b152-09380130b4d3",
+            "name": "aspect_ratio",
+            "type": "COMBO",
+            "linkIds": [
+              16
+            ],
+            "localized_name": "aspect_ratio",
+            "label": "aspect_ratio",
+            "pos": [
+              -200,
+              240
+            ]
+          },
+          {
+            "id": "5e390694-7c09-4c07-b56f-c298f191a095",
+            "name": "megapixels",
+            "type": "FLOAT",
+            "linkIds": [
+              17
+            ],
+            "localized_name": "megapixels",
+            "label": "megapixels",
+            "pos": [
+              -200,
+              270
+            ]
+          },
+          {
+            "id": "79648aa1-0e03-4e87-9ffd-3f4ee44c269d",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              18
+            ],
+            "localized_name": "seed",
+            "label": "seed",
+            "pos": [
+              -200,
+              300
+            ]
+          },
+          {
+            "id": "f337f56c-0d6c-49be-bfc5-27efa7b27c70",
+            "name": "steps",
+            "type": "INT",
+            "linkIds": [
+              19
+            ],
+            "localized_name": "steps",
+            "label": "steps",
+            "pos": [
+              -200,
+              330
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "6cd586ab-02ca-47c4-9c98-83cdee90ad93",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              20
+            ],
+            "localized_name": "IMAGE",
+            "pos": [
+              1580,
+              180
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "UNETLoader",
+            "pos": [
+              0,
+              0
+            ],
+            "size": [
+              320,
+              82
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "unet_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "unet_name"
+                },
+                "link": 13
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "widgets_values": [
+              "krea2_turbo_fp8_scaled.safetensors",
+              "default"
+            ]
+          },
+          {
+            "id": 2,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              0,
+              120
+            ],
+            "size": [
+              320,
+              90
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 1
+              },
+              {
+                "name": "lora_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "lora_name"
+                },
+                "link": 14
+              },
+              {
+                "name": "strength_model",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "strength_model"
+                },
+                "link": 15
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "widgets_values": [
+              "YOUR_CHARACTER_LORA.safetensors",
+              0.85
+            ]
+          },
+          {
+            "id": 3,
+            "type": "CLIPLoader",
+            "pos": [
+              0,
+              250
+            ],
+            "size": [
+              320,
+              106
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "widgets_values": [
+              "qwen3vl_4b_fp8_scaled.safetensors",
+              "krea2",
+              "default"
+            ]
+          },
+          {
+            "id": 4,
+            "type": "VAELoader",
+            "pos": [
+              0,
+              395
+            ],
+            "size": [
+              320,
+              58
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "widgets_values": [
+              "qwen_image_vae.safetensors"
+            ]
+          },
+          {
+            "id": 10,
+            "type": "ResolutionSelector",
+            "pos": [
+              380,
+              280
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "aspect_ratio",
+                "type": "COMBO",
+                "widget": {
+                  "name": "aspect_ratio"
+                },
+                "link": 16
+              },
+              {
+                "name": "megapixels",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "megapixels"
+                },
+                "link": 17
+              }
+            ],
+            "outputs": [
+              {
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  7
+                ]
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ResolutionSelector"
+            },
+            "widgets_values": [
+              "16:9 (Widescreen)",
+              2.0,
+              8
+            ]
+          },
+          {
+            "id": 5,
+            "type": "CLIPTextEncode",
+            "pos": [
+              380,
+              20
+            ],
+            "size": [
+              320,
+              90
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 3
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 12
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "widgets_values": [
+              ""
+            ]
+          },
+          {
+            "id": 6,
+            "type": "ConditioningZeroOut",
+            "pos": [
+              380,
+              140
+            ],
+            "size": [
+              320,
+              46
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "id": 7,
+            "type": "EmptyLatentImage",
+            "pos": [
+              760,
+              350
+            ],
+            "size": [
+              320,
+              110
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 7
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "widgets_values": [
+              1344,
+              768,
+              1
+            ]
+          },
+          {
+            "id": 8,
+            "type": "KSampler",
+            "pos": [
+              760,
+              40
+            ],
+            "size": [
+              320,
+              270
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 2
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 4
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 6
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 9
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 18
+              },
+              {
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": 19
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "widgets_values": [
+              42,
+              "randomize",
+              6,
+              1.0,
+              "euler",
+              "beta",
+              1.0
+            ]
+          },
+          {
+            "id": 9,
+            "type": "VAEDecode",
+            "pos": [
+              1140,
+              80
+            ],
+            "size": [
+              220,
+              54
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 10
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 11
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  20
+                ]
+              }
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 3,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 4,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 5,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 6,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 7,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 8,
+            "origin_id": 10,
+            "origin_slot": 1,
+            "target_id": 7,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 9,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 10,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 11,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 12,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 13,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 14,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 2,
+            "target_slot": 1,
+            "type": "COMBO"
+          },
+          {
+            "id": 15,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 2,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 16,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 17,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 10,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 18,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 8,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 19,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 8,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 20,
+            "origin_id": 9,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [
+        100,
+        180
+      ]
+    }
+  },
+  "version": 0.4
+}

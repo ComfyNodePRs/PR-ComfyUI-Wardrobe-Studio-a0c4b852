@@ -1,0 +1,1201 @@
+{
+  "id": "6f3519ae-b2b5-4922-93bf-d211954542e9",
+  "revision": 0,
+  "last_node_id": 30,
+  "last_link_id": 30,
+  "nodes": [
+    {
+      "id": 11,
+      "type": "WardrobeStudio",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        640,
+        700
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WardrobeStudio"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#282034",
+      "bgcolor": "#181520"
+    },
+    {
+      "id": 21,
+      "type": "SaveImage",
+      "pos": [
+        680,
+        0
+      ],
+      "size": [
+        560,
+        700
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [],
+      "title": "Generated Output",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Wardrobe Studio"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "WardrobeModeSwitch",
+      "pos": [
+        1320,
+        0
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "random_wearing",
+          "type": "STRING",
+          "link": 10
+        },
+        {
+          "name": "studio_wearing",
+          "type": "STRING",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WardrobeModeSwitch"
+      },
+      "widgets_values": [
+        "Wardrobe Studio (App)"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 13,
+      "type": "CharacterSheetPrompt",
+      "pos": [
+        1320,
+        145
+      ],
+      "size": [
+        380,
+        405
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "widget": {
+            "name": "wearing"
+          },
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CharacterSheetPrompt"
+      },
+      "widgets_values": [
+        "",
+        "Virtual Try-On (Keep Pose & Background)",
+        "Clean Girl Glow",
+        "Default (Character Hair)",
+        "Calm Neutral",
+        "the exact person from <image1>"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 10,
+      "type": "WardrobeRandomOutfit",
+      "pos": [
+        1320,
+        585
+      ],
+      "size": [
+        380,
+        115
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "wearing",
+          "type": "STRING",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WardrobeRandomOutfit"
+      },
+      "widgets_values": [
+        "Women",
+        "Full Outfit (by Category)",
+        "Any (All Styles)",
+        "Default (Outfit Colors)",
+        "Random (50%)",
+        "Always Include",
+        "Random (1 item)",
+        "",
+        42,
+        "randomize"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 20,
+      "type": "af63d611-2fae-457f-8d0a-5048ef2bc199",
+      "pos": [
+        1740,
+        0
+      ],
+      "size": [
+        380,
+        320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "person_photo",
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "name": "garment_photo",
+          "type": "IMAGE",
+          "label": "garment_photo (optional)",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 13
+        },
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "label": "qwen21_unet",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Qwen-Image 2.1 Virtual Try-On Engine",
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "",
+        "qwen_image_2.1_int8_convrot.safetensors",
+        "2:3 (Portrait Photo)",
+        1.5,
+        42,
+        25
+      ],
+      "color": "#223",
+      "bgcolor": "#2c3547"
+    },
+    {
+      "id": 14,
+      "type": "LoadImage",
+      "pos": [
+        1740,
+        360
+      ],
+      "size": [
+        380,
+        340
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Load Person Photo",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "your_character_photo.png",
+        "image"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "LoadImage",
+      "pos": [
+        2160,
+        360
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "Load Garment Photo (Optional \u2014 Unmute & Connect)",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "optional_garment.png",
+        "image"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "MarkdownNote",
+      "pos": [
+        1320,
+        -320
+      ],
+      "size": [
+        800,
+        240
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Virtual Try-On (VTON) \u2014 Outfit Swap",
+      "properties": {},
+      "widgets_values": [
+        "### Virtual Try-On Quick Start (Keep Face, Pose & Scene!)\n1. Drop any **person photo** into `Load Person Photo`.\n2. Pick any outfit, **Material swatch**, and **Color** in **Wardrobe Studio** \u2014 `Character Prompt & Layout Builder` is already set to **Virtual Try-On (Keep Pose & Background)**.\n3. *(Optional)* Want to transfer a real garment photo too? Unmute `Load Garment Photo (Optional)` and connect it to `garment_photo (optional)` (and mention `<image2>` in `extra_details`).\n4. Pick your **Aspect Ratio** (`2:3` default for portraits) and hit **Run**!\n\n*Click **Enter subgraph** anytime to switch to Qwen 2.1 Turbo or adjust CLIP/VAE.*"
+      ],
+      "color": "#3a2e22",
+      "bgcolor": "#29221a"
+    }
+  ],
+  "links": [
+    [
+      10,
+      10,
+      0,
+      12,
+      0,
+      "STRING"
+    ],
+    [
+      11,
+      11,
+      0,
+      12,
+      1,
+      "STRING"
+    ],
+    [
+      12,
+      12,
+      0,
+      13,
+      0,
+      "STRING"
+    ],
+    [
+      13,
+      13,
+      0,
+      20,
+      2,
+      "STRING"
+    ],
+    [
+      15,
+      20,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      14,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Wardrobe Studio & Generated Output",
+      "bounding": [
+        -35,
+        -60,
+        1310,
+        795
+      ],
+      "color": "#442c44",
+      "font_size": 24
+    },
+    {
+      "id": 2,
+      "title": "Prompt, Character & Generation Engine",
+      "bounding": [
+        1295,
+        -60,
+        1260,
+        795
+      ],
+      "color": "#264038",
+      "font_size": 24
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "af63d611-2fae-457f-8d0a-5048ef2bc199",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 13,
+          "lastLinkId": 24,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Qwen-Image 2.1 Virtual Try-On Engine",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -360,
+            90,
+            160,
+            336
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1560,
+            140,
+            140,
+            80
+          ]
+        },
+        "inputs": [
+          {
+            "id": "ac9f8340-c917-41d2-bab2-439dbaedaaba",
+            "name": "person_photo",
+            "type": "IMAGE",
+            "linkIds": [
+              11
+            ],
+            "localized_name": "person_photo",
+            "label": "person_photo",
+            "pos": [
+              -200,
+              120
+            ]
+          },
+          {
+            "id": "36a7d2ad-ad16-41b4-bc62-b076f9dc690f",
+            "name": "garment_photo",
+            "type": "IMAGE",
+            "linkIds": [
+              12
+            ],
+            "localized_name": "garment_photo",
+            "label": "garment_photo (optional)",
+            "pos": [
+              -200,
+              150
+            ]
+          },
+          {
+            "id": "b0a065a0-d3d1-4e25-9e2f-b5dbfdb1c684",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              13
+            ],
+            "localized_name": "prompt",
+            "label": "prompt",
+            "pos": [
+              -200,
+              180
+            ]
+          },
+          {
+            "id": "c868f2e2-df5d-4c5d-8440-4daef4504ab2",
+            "name": "unet_name",
+            "type": "COMBO",
+            "linkIds": [
+              14
+            ],
+            "localized_name": "unet_name",
+            "label": "qwen21_unet",
+            "pos": [
+              -200,
+              210
+            ]
+          },
+          {
+            "id": "1ec040f1-4125-46bc-aeaa-88fe40d2d7c2",
+            "name": "aspect_ratio",
+            "type": "COMBO",
+            "linkIds": [
+              15
+            ],
+            "localized_name": "aspect_ratio",
+            "label": "aspect_ratio",
+            "pos": [
+              -200,
+              240
+            ]
+          },
+          {
+            "id": "91a23c7c-5895-481b-8b14-3430467e3238",
+            "name": "megapixels",
+            "type": "FLOAT",
+            "linkIds": [
+              16
+            ],
+            "localized_name": "megapixels",
+            "label": "megapixels",
+            "pos": [
+              -200,
+              270
+            ]
+          },
+          {
+            "id": "bf3a5c8d-ff8b-440c-8b20-42e62e7b15a1",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              17
+            ],
+            "localized_name": "seed",
+            "label": "seed",
+            "pos": [
+              -200,
+              300
+            ]
+          },
+          {
+            "id": "b5e69e2e-39c5-4e89-84dc-5d52bb077736",
+            "name": "steps",
+            "type": "INT",
+            "linkIds": [
+              18
+            ],
+            "localized_name": "steps",
+            "label": "steps",
+            "pos": [
+              -200,
+              330
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "5d9745de-6bc0-493e-8d47-2e709f66f9a1",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              19
+            ],
+            "localized_name": "IMAGE",
+            "pos": [
+              1580,
+              180
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "UNETLoader",
+            "pos": [
+              0,
+              0
+            ],
+            "size": [
+              320,
+              82
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "unet_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "unet_name"
+                },
+                "link": 14
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "widgets_values": [
+              "qwen_image_2.1_int8_convrot.safetensors",
+              "default"
+            ]
+          },
+          {
+            "id": 2,
+            "type": "CLIPLoader",
+            "pos": [
+              0,
+              120
+            ],
+            "size": [
+              320,
+              106
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "widgets_values": [
+              "qwen3vl_8b_int8_convrot.safetensors",
+              "qwen_image",
+              "default"
+            ]
+          },
+          {
+            "id": 3,
+            "type": "VAELoader",
+            "pos": [
+              0,
+              265
+            ],
+            "size": [
+              320,
+              58
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  3,
+                  10
+                ]
+              }
+            ],
+            "widgets_values": [
+              "qwen_image_2.1_vae_bf16.safetensors"
+            ]
+          },
+          {
+            "id": 8,
+            "type": "ResolutionSelector",
+            "pos": [
+              380,
+              280
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "aspect_ratio",
+                "type": "COMBO",
+                "widget": {
+                  "name": "aspect_ratio"
+                },
+                "link": 15
+              },
+              {
+                "name": "megapixels",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "megapixels"
+                },
+                "link": 16
+              }
+            ],
+            "outputs": [
+              {
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  6
+                ]
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ResolutionSelector"
+            },
+            "widgets_values": [
+              "2:3 (Portrait Photo)",
+              1.5,
+              8
+            ]
+          },
+          {
+            "id": 4,
+            "type": "TextEncodeQwenImage21",
+            "pos": [
+              380,
+              20
+            ],
+            "size": [
+              340,
+              220
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 2
+              },
+              {
+                "name": "images.image_1",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 11
+              },
+              {
+                "name": "images.image_2",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 12
+              },
+              {
+                "name": "vae",
+                "shape": 7,
+                "type": "VAE",
+                "link": 3
+              },
+              {
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 13
+              }
+            ],
+            "outputs": [
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  4
+                ]
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": [
+                  5
+                ]
+              },
+              {
+                "name": "latent",
+                "type": "LATENT",
+                "links": []
+              }
+            ],
+            "widgets_values": [
+              "",
+              "",
+              1024
+            ]
+          },
+          {
+            "id": 5,
+            "type": "EmptyLatentImage",
+            "pos": [
+              780,
+              350
+            ],
+            "size": [
+              320,
+              110
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 6
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "widgets_values": [
+              1024,
+              1536,
+              1
+            ]
+          },
+          {
+            "id": 6,
+            "type": "KSampler",
+            "pos": [
+              780,
+              40
+            ],
+            "size": [
+              320,
+              270
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 1
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 4
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 5
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 8
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 17
+              },
+              {
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": 18
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "widgets_values": [
+              42,
+              "randomize",
+              25,
+              1.0,
+              "euler",
+              "simple",
+              1.0
+            ]
+          },
+          {
+            "id": 7,
+            "type": "VAEDecode",
+            "pos": [
+              1160,
+              80
+            ],
+            "size": [
+              220,
+              54
+            ],
+            "flags": {
+              "collapsed": true
+            },
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 9
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 10
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  19
+                ]
+              }
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 3,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 3,
+            "type": "VAE"
+          },
+          {
+            "id": 4,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 5,
+            "origin_id": 4,
+            "origin_slot": 1,
+            "target_id": 6,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 6,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 7,
+            "origin_id": 8,
+            "origin_slot": 1,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 8,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 9,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 10,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 11,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 12,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 4,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 13,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 4,
+            "target_slot": 4,
+            "type": "STRING"
+          },
+          {
+            "id": 14,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 15,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 16,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 8,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 17,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 6,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 18,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 6,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 19,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [
+        100,
+        180
+      ]
+    }
+  },
+  "version": 0.4
+}

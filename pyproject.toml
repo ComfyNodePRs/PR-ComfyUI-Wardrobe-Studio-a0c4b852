@@ -1,0 +1,16 @@
+[project]
+name = "comfyui-wardrobe-studio"
+description = "Interactive visual wardrobe & outfit builder for ComfyUI with searchable WebP preview cards, per-slot material/color customization, multi-model 1-click preview generation (Flux 3, Qwen-Image 2.1, MOSS-Image, Ideogram 4.6, Krea-2, SDXL, Custom JSON), and a TXT-driven random outfit combiner."
+version = "1.0.0"
+license = { file = "LICENSE" }
+dependencies = ["Pillow"]
+
+[project.urls]
+Repository = "https://github.com/FencerNodes/ComfyUI-Wardrobe-Studio"
+Documentation = "https://github.com/FencerNodes/ComfyUI-Wardrobe-Studio#readme"
+"Bug Tracker" = "https://github.com/FencerNodes/ComfyUI-Wardrobe-Studio/issues"
+
+[tool.comfy]
+PublisherId = "fencernodes"
+DisplayName = "ComfyUI Wardrobe Studio"
+Icon = ""
